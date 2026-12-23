@@ -16,12 +16,9 @@ finish-args:
 
   - --own-name=org.mpris.MediaPlayer2.mpv.*
   - --talk-name=org.gnome.SessionManager
-  # Login tokens are kept in the desktop keyring (flutter_secure_storage uses libsecret).
-  - --talk-name=org.freedesktop.secrets
-  # Keeps the screen on while reading or playing audio (wakelock_plus 1.3.3 on Linux).
-  - --talk-name=org.freedesktop.ScreenSaver
-  # The app checks for a network before login and sync (connectivity_plus asks NetworkManager).
-  - --system-talk-name=org.freedesktop.NetworkManager
+  # No other D-Bus access: login tokens use the Secret portal (libsecret), "Keep screen on"
+  # the Inhibit portal (keep_screen_on.dart), network checks the NetworkMonitor portal
+  # (portal_connectivity.dart).
 
 cleanup:
   - /include
@@ -54,6 +51,7 @@ modules:
         commit: 4a05d8127f525943ebf45fdc6497c9e665947f0d
         x-checker-data:
           type: git
+          tag-pattern: ^(\d\.\d{1,3}\.\d{1,2})$
 
   - name: libplacebo
     buildsystem: meson
@@ -104,24 +102,22 @@ modules:
     build-commands:
       - cp -r data/quran /app/
       - chmod +x /app/quran/qm_flutter
-      - mkdir -p /app/bin /app/lib
+      - mkdir -p /app/bin
       - ln -s /app/quran/qm_flutter /app/bin/qm_flutter
-      # sqlite3 (Dart) dlopens the unversioned libsqlite3.so, which the runtime does not ship.
-      - ln -s /usr/lib/${FLATPAK_ARCH}-linux-gnu/libsqlite3.so.0 /app/lib/libsqlite3.so
       - install -Dm644 data/gui/quran.desktop -t ${FLATPAK_DEST}/share/applications/
       - install -Dm644 data/gui/quran.svg -t ${FLATPAK_DEST}/share/icons/hicolor/scalable/apps/
       - install -Dm644 ${FLATPAK_ID}.appdata.xml -t /app/share/metainfo/
     sources:
       - type: archive
         dest: data
-        url: https://direct-download-apps.s3.us-east-2.amazonaws.com/quran/quran_1.16.17_x86_64.tar.gz
-        sha256: ad33ea62d5d1a9c8208c29daaf8460162a7217d33775913b5fb295623484e8a3
+        url: https://direct-download-apps.s3.us-east-2.amazonaws.com/quran/quran_1.16.17-r3_x86_64.tar.gz
+        sha256: 44af8dec90793843d84cd6c74429851d59bcdba32b9b66c3c6ee9db798d649e0
         only-arches:
           - x86_64
       - type: archive
         dest: data
-        url: https://direct-download-apps.s3.us-east-2.amazonaws.com/quran/quran_1.16.17_arm64.tar.gz
-        sha256: 595bd60c555d598587a8cac358efd13a84f4eb90d2278c43bb27c6044966b1c8
+        url: https://direct-download-apps.s3.us-east-2.amazonaws.com/quran/quran_1.16.17-r3_arm64.tar.gz
+        sha256: 213e9b48efd892f3d7e6fb695e0ced7dee777e06d0765ce7a5bd6a6ffcc591ab
         only-arches:
           - aarch64
       - type: file
