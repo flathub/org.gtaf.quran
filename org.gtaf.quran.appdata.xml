@@ -11,7 +11,9 @@
 
     <metadata_license>MIT</metadata_license>
     <project_license>LicenseRef-Proprietary</project_license>
-    <developer_name>Greentech Apps Foundation</developer_name>
+    <developer id="org.gtaf">
+        <name>Greentech Apps Foundation</name>
+    </developer>
 
     <supports>
         <control>pointing</control>
@@ -127,6 +129,15 @@
     </screenshots>
     <content_rating type="oars-1.1" />
     <releases>
+        <release date="2026-12-22" version="1.16.17">
+            <description>
+                <p>The app starts and runs on Linux again</p>
+                <p>Sign in and sync of collections, notes and planners</p>
+                <p>Audio playback and the reciter list work again</p>
+                <p>Links to web pages open in your browser</p>
+                <p>Moved to the latest Flatpak runtime</p>
+            </description>
+        </release>
         <release date="2024-02-13" version="0.5.11">
             <description>
                 <p>Added Tajweed support</p>
