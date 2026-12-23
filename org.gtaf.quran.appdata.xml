@@ -10,7 +10,7 @@
     <url type="donation">https://gtaf.org/donate/</url>
 
     <metadata_license>MIT</metadata_license>
-    <project_license>LicenseRef-Proprietary</project_license>
+    <project_license>LicenseRef-proprietary=https://gtaf.org/privacy-policy/</project_license>
     <developer id="org.gtaf">
         <name>Greentech Apps Foundation</name>
     </developer>
